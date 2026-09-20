@@ -344,6 +344,15 @@
   ]
 )
 
+(loop_at_statement 
+  subject: (identifier) @constant.builtin
+  (#match? @constant.builtin "^([sS][cC][rR][eE][eE][nN])")
+)
+(modify_statement 
+  subject: (identifier) @constant.builtin
+  (#match? @constant.builtin "^([sS][cC][rR][eE][eE][nN])")
+)
+
 (parameters_spec name: (identifier) @variable.parameter )
 (include_parameter_directive_spec name: (identifier) @variable.parameter )
 (select_options_spec name: (identifier) @variable.parameter )
