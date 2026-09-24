@@ -383,6 +383,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "set_cursor_statement"
+          },
+          {
+            "type": "SYMBOL",
             "name": "try_statement"
           },
           {
@@ -12539,6 +12543,170 @@
     "no_display": {
       "type": "SYMBOL",
       "name": "_kw_no_display"
+    },
+    "set_cursor_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "__set_cursor_statement_prefix"
+        },
+        {
+          "type": "STRING",
+          "value": "."
+        }
+      ]
+    },
+    "__set_cursor_statement_prefix": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_kw_set"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_kw_cursor"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "field",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "dynpro_field_spec"
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "line",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "dynpro_line_spec"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "offset",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "dynpro_offset_spec"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "column",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_simple_operand"
+                  }
+                },
+                {
+                  "type": "FIELD",
+                  "name": "line",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_simple_operand"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dynpro_field_spec": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_kw_field"
+        },
+        {
+          "type": "FIELD",
+          "name": "field",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_simple_operand"
+          }
+        }
+      ]
+    },
+    "dynpro_line_spec": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_kw_line"
+        },
+        {
+          "type": "FIELD",
+          "name": "line",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_simple_operand"
+          }
+        }
+      ]
+    },
+    "dynpro_offset_spec": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "display"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_kw_offset"
+        },
+        {
+          "type": "FIELD",
+          "name": "offset",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_simple_operand"
+          }
+        }
+      ]
+    },
+    "display": {
+      "type": "SYMBOL",
+      "name": "_kw_display"
     },
     "call_screen_statement": {
       "type": "SEQ",
@@ -48266,6 +48434,32 @@
         "value": "no-display"
       }
     },
+    "_kw_line": {
+      "type": "FIELD",
+      "name": "keyword",
+      "content": {
+        "type": "ALIAS",
+        "content": {
+          "type": "PATTERN",
+          "value": "(?i)line"
+        },
+        "named": false,
+        "value": "line"
+      }
+    },
+    "_kw_display": {
+      "type": "FIELD",
+      "name": "keyword",
+      "content": {
+        "type": "ALIAS",
+        "content": {
+          "type": "PATTERN",
+          "value": "(?i)display"
+        },
+        "named": false,
+        "value": "display"
+      }
+    },
     "_kw_screen": {
       "type": "FIELD",
       "name": "keyword",
@@ -48737,19 +48931,6 @@
         },
         "named": false,
         "value": "pushbutton"
-      }
-    },
-    "_kw_line": {
-      "type": "FIELD",
-      "name": "keyword",
-      "content": {
-        "type": "ALIAS",
-        "content": {
-          "type": "PATTERN",
-          "value": "(?i)line"
-        },
-        "named": false,
-        "value": "line"
       }
     },
     "_kw_position": {
@@ -49559,19 +49740,6 @@
         },
         "named": false,
         "value": "raising"
-      }
-    },
-    "_kw_display": {
-      "type": "FIELD",
-      "name": "keyword",
-      "content": {
-        "type": "ALIAS",
-        "content": {
-          "type": "PATTERN",
-          "value": "(?i)display"
-        },
-        "named": false,
-        "value": "display"
       }
     },
     "_kw_number": {

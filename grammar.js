@@ -220,6 +220,7 @@ module.exports = grammar({
           $.set_pf_status_statement,
           $.get_pf_status_statement,
           $.set_titlebar_statement,
+          $.set_cursor_statement,
 
           // Control flow
           $.try_statement,

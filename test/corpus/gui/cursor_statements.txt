@@ -1,0 +1,74 @@
+=================================================================================
+[ ABAP - SAP GUI User Dialogs / General Dynpros / ABAP Statements ] SET CURSOR field
+=================================================================================
+SET CURSOR FIELD 'INPUT'.
+set cursor field lv_field line sy-stepl.
+---
+
+(source
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (string_literal)))
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (identifier))
+    line: (dynpro_line_spec
+      line: (component_selection
+        subject: (identifier)
+        component: (identifier)))))
+
+=================================================================================
+[ ABAP - SAP GUI User Dialogs / General Dynpros / ABAP Statements ] SET CURSOR offset
+=================================================================================
+SET CURSOR FIELD lv_field OFFSET -1.
+SET CURSOR FIELD 'INPUT' DISPLAY OFFSET lv_offset.
+SET CURSOR FIELD ls_cursor-field LINE 2 OFFSET 3.
+SET CURSOR FIELD 'INPUT' LINE lv_line DISPLAY OFFSET 0.
+---
+
+(source
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (identifier))
+    offset: (dynpro_offset_spec
+      offset: (number)))
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (string_literal))
+    offset: (dynpro_offset_spec
+      (display)
+      offset: (identifier)))
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (component_selection
+        subject: (identifier)
+        component: (identifier)))
+    line: (dynpro_line_spec
+      line: (number))
+    offset: (dynpro_offset_spec
+      offset: (number)))
+  (set_cursor_statement
+    field: (dynpro_field_spec
+      field: (string_literal))
+    line: (dynpro_line_spec
+      line: (identifier))
+    offset: (dynpro_offset_spec
+      (display)
+      offset: (number))))
+
+=================================================================================
+[ ABAP - SAP GUI User Dialogs / General Dynpros / ABAP Statements ] SET CURSOR coordinates
+=================================================================================
+SET CURSOR 10 5.
+Set Cursor lv_column ls_cursor-line.
+---
+
+(source
+  (set_cursor_statement
+    column: (number)
+    line: (number))
+  (set_cursor_statement
+    column: (identifier)
+    line: (component_selection
+      subject: (identifier)
+      component: (identifier))))
